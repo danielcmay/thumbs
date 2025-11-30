@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio – Daniel May</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* centraliza verticalmente */
+      height: 100vh; /* ocupa toda a altura da tela */
+      overflow: hidden; /* remove barra de rolagem */
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      margin-top: 10px;
+      color: yellow;
+    }
+
+    .carousel {
+      position: relative;
+      width: 90%;
+      max-width: 800px;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      background: #222;
+    }
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .carousel-inner img {
+    width: 100%;
+    flex-shrink: 0;
+    user-drag: none;         
+    -webkit-user-drag: none;    
+     pointer-events: none;     
+     }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .carousel-nav button {
+      pointer-events: all;
+      background: rgba(0,0,0,0.4);
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 40%;
+      transition: background 0.3s;
+    }
+
+    .carousel-nav button:hover {
+      background: rgba(0,0,0,0.6);
+    }
+
+    .carousel-dots {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .carousel-dots button {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 50%;
+      background: #444;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .carousel-dots button.active {
+      background: #999;
+    }
+
+    .carousel-caption {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 18px;
+      color: #fff;
+      transition: opacity 0.3s;
+      opacity: 1; /* agora já começa visível */
+    }
+
+    /* Responsivo para celular */
+    @media (max-width: 600px) {
+      .carousel-nav button {
+        font-size: 18px;
+        padding: 8px 12px;
+      }
+      h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Portfólio - DANIEL MAY</h1>
+
+  <div class="carousel" id="carousel">
+    <div class="carousel-inner" id="carouselInner">
+      <img src="https://i.ibb.co/pvZrw7Qg/Sem-T-tulo-12.png" alt="Portfolio Image 1">
+      <img src="https://i.ibb.co/9HXS7tws/Sem-T-tulo-5.png" alt="Portfolio Image 2">
+      <img src="https://i.ibb.co/bg5X8119/Sem-T-tulo-10.png" alt="Portfolio Image 3">
+      <img src="https://i.ibb.co/kgXjMxNW/Sem-T-tulo-4.png" alt="Portfolio Image 4">
+      <img src="https://i.ibb.co/Fb098VYc/Sem-T-tulo-1-Recuperado.png" alt="Portfolio Image 5">
+      <img src="https://i.ibb.co/3yzsTBXZ/Sem-T-tulo-7.png" alt="Portfolio Image 6">
+      <img src="https://i.ibb.co/YT71QF6z/Sem-T-tulo-1.png" alt="Portfolio Image 7">
+      <img src="https://i.ibb.co/DSNZ7ZN/Sem-T-tulo-11.png" alt="Portfolio Image 8">
+      <img src="https://i.ibb.co/S199Bp6/Sem-T-tulo-13.png" alt="Portfolio Image 9">
+    </div>
+    <div class="carousel-nav">
+      <button id="prevBtn" aria-label="Anterior">&larr;</button>
+      <button id="nextBtn" aria-label="Próximo">&rarr;</button>
+    </div>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+  <div class="carousel-caption" id="carouselCaption">Texto genérico para a imagem 1</div>
+
+  <script>
+    (function(){
+      const inner = document.getElementById('carouselInner');
+      const dotsContainer = document.getElementById('carouselDots');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const caption = document.getElementById('carouselCaption');
+      const slides = inner.querySelectorAll('img');
+      const total = slides.length;
+      let currentIndex = 0;
+
+      const captions = [
+        'O BIZARRO caso do Youtuber que ficou MALUCO',
+        'O TRÁGICO fim do Universo Cinematográfico DC',
+        'Ben 10 | História COMPLETA',
+        'Youtubers que foram cancelados',
+        'MESMOS ERROS EM DERROTA RIDÍCULA | MIRASSOL 2x1 FLUMINENSE',
+        'Sem palavras! | REACT Ep.06 Loki',
+        'Refazendo a COPA de 2014 no FIFA',
+        'Os jogos de terror mais ESTRANHOS',
+        'JOGAR na Árábia Saudita é DECADÊNCIA?'
+      ];
+
+      // Criar dots
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement('button');
+        btn.addEventListener('click', () => goToSlide(i));
+        if (i === 0) btn.classList.add('active');
+        dotsContainer.appendChild(btn);
+      }
+      const dots = dotsContainer.querySelectorAll('button');
+
+      // Inicializa com o primeiro texto visível
+      caption.textContent = captions[0];
+      caption.classList.add('show');
+
+      function goToSlide(index) {
+        if (index < 0) index = total - 1;
+        if (index >= total) index = 0;
+        inner.style.transform = 'translateX(' + (-100 * index) + '%)';
+        dots[currentIndex].classList.remove('active');
+        dots[index].classList.add('active');
+        caption.textContent = captions[index];
+        caption.classList.remove('show');
+        setTimeout(() => caption.classList.add('show'), 100);
+        currentIndex = index;
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      // Auto-slide
+      let timer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+
+      // Parar ao interagir
+      [prevBtn, nextBtn, ...dots].forEach(el =>
+        el.addEventListener('click', () => clearInterval(timer))
+      );
+    })();
+  </script>
+
+</body>
+</html>
